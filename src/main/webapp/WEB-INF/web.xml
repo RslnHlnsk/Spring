@@ -5,6 +5,17 @@
          version="4.0">
     <response-character-encoding>UTF-8</response-character-encoding>
 
+
+
+    <context-param>
+        <param-name>contextConfigLocation</param-name>
+        <param-value>/WEB-INF/applicationContext.xml</param-value>
+    </context-param>
+
+    <listener>
+        <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+    </listener>
+
     <!-- определение servlet'а -->
     <servlet>
         <servlet-name>main</servlet-name>
@@ -17,4 +28,5 @@
         <servlet-name>main</servlet-name>
         <url-pattern>/</url-pattern>
     </servlet-mapping>
+
 </web-app>

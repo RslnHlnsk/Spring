@@ -1,8 +1,8 @@
 package ru.netology.servlet;
 
+import org.springframework.context.ApplicationContext;
+import org.springframework.web.context.support.WebApplicationContextUtils;
 import ru.netology.controller.PostController;
-import ru.netology.repository.PostRepository;
-import ru.netology.service.PostService;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
@@ -15,9 +15,10 @@ public class MainServlet extends HttpServlet {
 
   @Override
   public void init() throws ServletException {
-    final PostRepository repository = new PostRepository();
-    final PostService service = new PostService(repository);
-    controller = new PostController(service);
+    // Получение Spring ApplicationContext из ServletContext
+    ApplicationContext context = WebApplicationContextUtils.getWebApplicationContext(getServletContext());
+    // Внедрение бина PostController
+    controller = context.getBean(PostController.class);
   }
 
   @Override
